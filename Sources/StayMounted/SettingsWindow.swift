@@ -85,6 +85,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             window.center()
             self.window = window
         }
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         #if !APPSTORE
@@ -129,6 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var onURL: ((URL) -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppPresence.followWindows()
         #if DEBUG
         if let snapshot = ProcessInfo.processInfo.environment["STAYMOUNTED_DEBUG_HELP_TEST"] {
             DebugHelpTest.run(snapshot: snapshot, delegate: nil)

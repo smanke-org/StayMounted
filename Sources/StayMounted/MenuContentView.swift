@@ -221,6 +221,7 @@ struct MenuContentView: View {
                 SettingsWindow.shared.show()
             }
             MenuButton(title: "About StayMounted", systemImage: nil) {
+                AppPresence.willShowWindow()
                 NSApp.activate(ignoringOtherApps: true)
                 AppInfo.showAbout()
             }

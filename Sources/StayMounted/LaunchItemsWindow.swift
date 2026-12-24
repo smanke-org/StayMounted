@@ -18,6 +18,7 @@ final class LaunchItemsWindow {
     func show(_ share: WatchedShare) {
         let window = windows[share.id] ?? makeWindow(for: share)
         windows[share.id] = window
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
     }

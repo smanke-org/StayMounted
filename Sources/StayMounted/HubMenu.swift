@@ -127,6 +127,7 @@ final class HubMenu: NSObject {
     #endif
 
     @objc private func showAbout() {
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         AppInfo.showAbout()
     }
